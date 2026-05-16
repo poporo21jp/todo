@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>TODO</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="テーマを切り替える">🌙</button>
+    </header>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        class="task-form__input"
+        placeholder="新しいタスクを入力..."
+        required
+        maxlength="200"
+        aria-label="タスク内容"
+      >
+      <select id="task-priority" class="task-form__priority" aria-label="優先度">
+        <option value="low">低</option>
+        <option value="medium" selected>中</option>
+        <option value="high">高</option>
+      </select>
+      <input type="date" id="task-due" class="task-form__due" aria-label="期限">
+      <button type="submit" class="task-form__submit">追加</button>
+    </form>
+
+    <div class="controls">
+      <input
+        type="search"
+        id="search"
+        class="controls__search"
+        placeholder="検索...  (/ でフォーカス)"
+        aria-label="タスクを検索"
+      >
+      <div class="controls__filters" role="tablist" aria-label="表示フィルタ">
+        <button class="filter active" type="button" data-filter="all" role="tab" aria-selected="true">すべて</button>
+        <button class="filter" type="button" data-filter="active" role="tab" aria-selected="false">未完了</button>
+        <button class="filter" type="button" data-filter="completed" role="tab" aria-selected="false">完了</button>
+      </div>
+    </div>
+
+    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+    <footer class="app__footer">
+      <span id="task-count" class="task-count">0 件</span>
+      <button id="clear-completed" class="clear-completed" type="button">完了済みを削除</button>
+    </footer>
+  </main>
+
+  <template id="task-template">
+    <li class="task" data-id="">
+      <label class="task__check">
+        <input type="checkbox" class="task__checkbox" aria-label="完了状態">
+        <span class="task__checkmark" aria-hidden="true"></span>
+      </label>
+      <div class="task__content">
+        <span class="task__text"></span>
+        <div class="task__meta">
+          <span class="task__priority"></span>
+          <span class="task__due"></span>
+        </div>
+      </div>
+      <div class="task__actions">
+        <button class="task__edit" type="button" aria-label="編集" title="編集">✏️</button>
+        <button class="task__delete" type="button" aria-label="削除" title="削除">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
